@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="LetzRyd Adjustment Form — Process driver adjustments, remittance, and finance approvals.">
-    <title>LetzRyd · Adjustment Form</title>
+    <meta name="description" content="LetzRyd Adjustment Form — Process driver Hisaab adjustments, remittance, and finance approvals.">
+    <title>LetzRyd · Hisaab Adjustments Application</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +13,9 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <link href="https://unpkg.com/survey-jquery/defaultV2.min.css" rel="stylesheet">
     <script src="https://unpkg.com/survey-jquery/survey.jquery.min.js"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
     <link rel="stylesheet" href="index.css">
 </head>
@@ -50,16 +53,32 @@
                             <span class="lr-fch-badge-desk">ADJUSTMENT ENTRY</span>
                             <span class="lr-fch-portal-lbl">• Finance & Ops</span>
                         </div>
-                        <h2 class="lr-fch-title">Partner Adjustment Form</h2>
-                        <p class="lr-fch-desc">Process and track partner adjustments, remittance details, and multi-level approvals.</p>
+                        <h2 class="lr-fch-title">Hisaab Adjustments Application</h2>
+                        <p class="lr-fch-desc">Process and track Hisaab adjustments, multiple-choice line items, and multi-level approvals.</p>
                     </div>
 
                     <div class="lr-fch-right">
-                        <div class="lr-fch-search-box">
-                            <input type="number" id="walkinIdInput" placeholder="🔍 Edit existing Adjustment (ID)..." class="lr-search-input">
-                            <button onclick="retrieveAdjustmentRecord()" class="lr-search-btn">Retrieve</button>
                         </div>
-                    </div>
+                </div>
+            </div>
+
+            <div class="lr-mode-selector-container">
+                <div class="lr-mode-radios">
+                    <label class="lr-mode-radio-label">
+                        <input type="radio" name="form_mode" value="new" checked>
+                        <span>New Adjustment Request</span>
+                    </label>
+                    <label class="lr-mode-radio-label">
+                        <input type="radio" name="form_mode" value="edit">
+                        <span>Review/Edit Existing Request</span>
+                    </label>
+                </div>
+
+                <div id="existingRecordSearchContainer" class="lr-existing-search" style="display: none;">
+                    <select id="walkinIdInput" class="lr-searchable-select" style="width: 100%;">
+                        <option value="">Search by Hisaab Number or Partner...</option>
+                        </select>
+                    <button onclick="retrieveAdjustmentRecord()" class="lr-search-btn-new">Retrieve Record</button>
                 </div>
             </div>
 

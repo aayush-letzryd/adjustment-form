@@ -1130,91 +1130,65 @@ div.sd-input.sd-dropdown {
 .sd-file__choose-btn { padding: 4px 12px !important; font-size: 11px !important; }
 
 /* ─────────────────────────────────────────────────────────
-   FIX: Apply Pill Styling to Status & Types
+   FIX: Universal Pill Styling for ALL Radiogroups & Checkboxes
    ───────────────────────────────────────────────────────── */
+.sd-question[data-name="adjustment_type"] .sd-selectbase,
+.sd-question[data-name="sent_for_approval"] .sd-selectbase,
+.sd-question[data-name="finance_team_status"] .sd-selectbase,
 .sd-question[data-name="status"] .sd-selectbase,
-.sd-question[data-name="finance_team_status"] .sd-selectbase {
+.sd-question[data-name="hisaab_line_items"] .sd-selectbase {
     display: flex !important;
     flex-direction: row !important;
+    flex-wrap: wrap !important;
     gap: 8px !important;
     width: 100% !important;
 }
+
+.sd-question[data-name="adjustment_type"] .sd-item,
+.sd-question[data-name="sent_for_approval"] .sd-item,
+.sd-question[data-name="finance_team_status"] .sd-item,
 .sd-question[data-name="status"] .sd-item,
-.sd-question[data-name="finance_team_status"] .sd-item {
-    flex: 1 1 0% !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    min-height: 40px !important;
-    padding: 6px 8px !important;
-    border: 1px solid #e2e8f0 !important;
-    border-radius: 20px !important;
-    background: #ffffff !important;
-    transition: all 0.2s ease-in-out !important;
-}
-.sd-question[data-name="status"] .sd-item__control-label,
-.sd-question[data-name="finance_team_status"] .sd-item__control-label {
-    font-size: 11px !important;
-    font-weight: 600 !important;
-    color: #4b5563 !important;
-    font-family: 'DM Sans', sans-serif !important;
-}
-.sd-question[data-name="status"] .sd-item--checked,
-.sd-question[data-name="finance_team_status"] .sd-item--checked {
-    background: var(--brand-blue) !important;
-    border-color: var(--brand-blue) !important;
-}
-.sd-question[data-name="status"] .sd-item--checked .sd-item__control-label,
-.sd-question[data-name="finance_team_status"] .sd-item--checked .sd-item__control-label {
-    color: #ffffff !important;
-    font-weight: 700 !important;
-}
-
-/* ─────────────────────────────────────────────────────────
-   FIX: Force Pill/Button Styling for Radiogroups
-   ───────────────────────────────────────────────────────── */
-.sd-question[data-name="partner_type"] .sd-selectbase,
-.sd-question[data-name="adjustment_type"] .sd-selectbase {
-    display: flex !important;
-    flex-direction: row !important;
-    gap: 8px !important;
-    width: 100% !important;
-}
-
-.sd-question[data-name="partner_type"] .sd-item,
-.sd-question[data-name="adjustment_type"] .sd-item {
-    flex: 1 1 0% !important;
+.sd-question[data-name="hisaab_line_items"] .sd-item {
+    flex: 1 1 auto !important; 
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
     min-height: 40px !important;
     padding: 6px 12px !important;
-    border: 1.5px solid var(--border) !important;
+    border: 1px solid #e2e8f0 !important;
     border-radius: 20px !important;
     background: #ffffff !important;
-    transition: all 0.2s ease !important;
+    transition: all 0.2s ease-in-out !important;
     cursor: pointer !important;
+    min-width: 80px !important;
 }
 
-.sd-question[data-name="partner_type"] .sd-item--checked,
-.sd-question[data-name="adjustment_type"] .sd-item--checked {
+.sd-question[data-name="adjustment_type"] .sd-item--checked,
+.sd-question[data-name="sent_for_approval"] .sd-item--checked,
+.sd-question[data-name="finance_team_status"] .sd-item--checked,
+.sd-question[data-name="status"] .sd-item--checked,
+.sd-question[data-name="hisaab_line_items"] .sd-item--checked {
     background: var(--brand-blue) !important;
     border-color: var(--brand-blue) !important;
 }
 
-.sd-question[data-name="partner_type"] .sd-item--checked .sd-item__control-label,
-.sd-question[data-name="adjustment_type"] .sd-item--checked .sd-item__control-label {
+.sd-question[data-name="adjustment_type"] .sd-item--checked .sd-item__control-label,
+.sd-question[data-name="sent_for_approval"] .sd-item--checked .sd-item__control-label,
+.sd-question[data-name="finance_team_status"] .sd-item--checked .sd-item__control-label,
+.sd-question[data-name="status"] .sd-item--checked .sd-item__control-label,
+.sd-question[data-name="hisaab_line_items"] .sd-item--checked .sd-item__control-label {
     color: #ffffff !important;
     font-weight: 700 !important;
 }
 
-.sd-item__control-label {
-    font-size: 11px !important;
-    font-weight: 600 !important;
-    color: #4b5563 !important;
-    font-family: 'DM Sans', sans-serif !important;
+/* Hide the default SurveyJS radio circles and checkboxes */
+.sd-question[data-name="adjustment_type"] .sd-item__decorator,
+.sd-question[data-name="sent_for_approval"] .sd-item__decorator,
+.sd-question[data-name="finance_team_status"] .sd-item__decorator,
+.sd-question[data-name="status"] .sd-item__decorator,
+.sd-question[data-name="hisaab_line_items"] .sd-item__decorator {
+    display: none !important;
 }
-
 /* ─────────────────────────────────────────────────────────
    FIX: Constrain SVGs (Giant Triangles & File Icons)
    ───────────────────────────────────────────────────────── */
@@ -1345,4 +1319,100 @@ div.sd-input.sd-dropdown {
     font-weight: 700 !important;
     border-radius: 8px !important;
     margin: 0 auto !important;
+}
+
+/* ═══════════════════════════════════════════════
+   NEW: MODE SELECTOR SECTION (New vs Edit)
+═══════════════════════════════════════════════ */
+
+.lr-mode-selector-container {
+    padding: 1.5rem 2rem 0.5rem 2rem;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.lr-mode-radios {
+    display: flex;
+    gap: 1rem;
+}
+
+.lr-mode-radio-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.lr-mode-radio-label:has(input[type="radio"]:checked) {
+    background-color: var(--brand-blue);
+    color: #ffffff;
+    border-color: var(--brand-blue);
+}
+
+.lr-mode-radio-label input[type="radio"] {
+    display: none; /* Hide default radio circle for cleaner look */
+}
+
+/* Search Box Container */
+.lr-existing-search {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: #f8fafc;
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.lr-search-btn-new {
+    background: var(--brand-green);
+    color: #ffffff;
+    border: none;
+    outline: none;
+    padding: 0 1.5rem;
+    height: 46px; /* Match Select2 height */
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s ease;
+    white-space: nowrap;
+}
+
+.lr-search-btn-new:hover {
+    background: var(--brand-green-hover);
+}
+
+/* Select2 Overrides to match LetzRyd Premium Theme */
+.select2-container--default .select2-selection--single {
+    height: 46px !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    background-color: #ffffff !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 14px !important;
+    color: var(--text-dark) !important;
+    line-height: 46px !important;
+    padding-left: 16px !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 46px !important;
 }

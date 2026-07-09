@@ -18,7 +18,7 @@ const surveyJson = {
                 <polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
             <h2 style="font-size:22px;font-weight:700;color:#0a1650;margin-bottom:8px;font-family:'Poppins',sans-serif;">Adjustment Recorded Successfully</h2>
-            <p style="color:#64748b;font-size:14px;margin-bottom:28px;font-family:'DM Sans',sans-serif;">The adjustment request and finance approvals have been securely saved.</p>
+            <p style="color:#64748b;font-size:14px;margin-bottom:28px;font-family:'DM Sans',sans-serif;">The Hisaab adjustment request and approvals have been securely saved.</p>
             <button onclick="startNewAdjustment()" style="background:#1ab394;color:#fff;border:none;border-radius:8px;padding:10px 28px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;">
                 + Process Another Adjustment
             </button>
@@ -26,18 +26,18 @@ const surveyJson = {
     `,
 
     elements: [
-        // ROW 1
+        // ROW 1: TARGET DETAILS
         {
             type: "panel",
             name: "partner_details_panel",
-            title: "1. PARTNER DETAILS",
+            title: "1. TARGET DETAILS",
             width: "33%",
             elements: [
                 {
-                    type: "text",
-                    name: "partner_name",
-                    title: "👤 PARTNER NAME",
-                    placeholder: "Enter full name...",
+                    type: "dropdown",
+                    name: "adjustment_level",
+                    title: "ADJUSTMENT LEVEL",
+                    choices: ["Operator", "Driver", "Operator + Driver", "Individual"],
                     isRequired: true
                 },
                 {
@@ -49,6 +49,13 @@ const surveyJson = {
                 },
                 {
                     type: "text",
+                    name: "partner_name",
+                    title: "👤 PARTNER NAME",
+                    placeholder: "Enter full name...",
+                    isRequired: true
+                },
+                {
+                    type: "text",
                     name: "driver_id",
                     title: "🪪 DRIVER ID",
                     inputType: "number",
@@ -56,36 +63,14 @@ const surveyJson = {
                 },
                 {
                     type: "text",
-                    name: "partner_number",
-                    title: "📞 PARTNER NUMBER",
-                    inputType: "tel",
-                    placeholder: "+91 10-digit mobile...",
-                    isRequired: true
-                },
-                {
-                    type: "text",
-                    name: "vehicle_number",
-                    title: "🚗 VEHICLE NUMBER",
-                    placeholder: "e.g., TS09 EA 1234..."
-                },
-                {
-                    type: "dropdown",
-                    name: "city_name",
-                    title: "🏙️ CITY NAME",
-                    placeholder: "Select operating city...",
-                    isRequired: true,
-                    choicesByUrl: { url: "/api/cities", valueName: "value", titleName: "text" }
-                },
-                {
-                    type: "radiogroup",
-                    name: "partner_type",
-                    title: "PARTNER TYPE",
-                    choices: ["Individual", "Fleet", "Rental"],
-                    colCount: 3,
+                    name: "hisaab_number",
+                    title: "🧾 HISAAB NUMBER",
+                    placeholder: "Enter target Hisaab ID...",
                     isRequired: true
                 }
             ]
         },
+        // ROW 2: ADJUSTMENT DETAILS
         {
             type: "panel",
             name: "adjustment_details_panel",
@@ -102,11 +87,21 @@ const surveyJson = {
                     isRequired: true
                 },
                 {
+                    type: "checkbox",
+                    name: "hisaab_line_items",
+                    title: "✅ CONTESTED HISAAB LINE ITEMS",
+                    description: "Select which portions of the Hisaab need adjustment",
+                    choices: ["Base Rent", "Tolls", "Maintenance / Damages", "Late Fees", "Penalties", "Security Deposit", "Other"],
+                    colCount: 2,
+                    isRequired: true
+                },
+                {
                     type: "text",
                     name: "adjustment_date",
-                    title: "📅 ADJUSTMENT DATE",
+                    title: "📅 DATE OF APPLICATION",
                     inputType: "date",
-                    isRequired: true
+                    defaultValueExpression: "today()",
+                    readOnly: true
                 },
                 {
                     type: "text",
@@ -136,13 +131,61 @@ const surveyJson = {
                 }
             ]
         },
+        // ROW 3: APPROVALS & ESCALATION (NEW)
         {
             type: "panel",
             name: "finance_approval_panel",
-            title: "3. FINANCE & APPROVALS",
+            title: "3. APPROVALS & ESCALATION",
             width: "34%",
             startWithNewLine: false,
             elements: [
+                {
+                    type: "dropdown",
+                    name: "severity_level",
+                    title: "🚨 SEVERITY LEVEL",
+                    choices: ["Low", "Medium", "High", "Critical"],
+                    isRequired: true
+                },
+                {
+                    type: "dropdown",
+                    name: "cost_level",
+                    title: "💵 COST LEVEL",
+                    choices: ["Minor (< ₹500)", "Moderate (₹500 - ₹2000)", "Major (> ₹2000)"],
+                    isRequired: true
+                },
+                {
+                    type: "radiogroup",
+                    name: "sent_for_approval",
+                    title: "📤 SENT FOR APPROVAL?",
+                    choices: ["Yes", "No"],
+                    colCount: 2,
+                    isRequired: true
+                },
+                {
+                    type: "text",
+                    name: "sent_to",
+                    title: "👤 SENT TO (NAME)",
+                    placeholder: "Enter approver name (e.g., Anurag)...",
+                    visibleIf: "{sent_for_approval} = 'Yes'",
+                    isRequired: true
+                },
+                {
+                    type: "dropdown",
+                    name: "escalate_to",
+                    title: "⬆️ ESCALATE TO",
+                    choices: ["No Escalation", "Finance Manager", "Ops Head", "City Head"],
+                    defaultValue: "No Escalation"
+                },
+                {
+                    type: "comment",
+                    name: "submitter_comments",
+                    title: "💬 SUBMITTER JUSTIFICATION",
+                    placeholder: "Why are you requesting or escalating this adjustment?..."
+                },
+                {
+                    type: "html",
+                    html: "<hr style='border:none;border-top:1px dashed #e2e8f0;margin:15px 0;'/>"
+                },
                 {
                     type: "text",
                     name: "first_level_approval_by",
@@ -179,11 +222,11 @@ const surveyJson = {
                 }
             ]
         },
-        // ROW 2
+        // ROW 4: ATTACHMENTS
         {
             type: "panel",
             name: "photo_upload_panel",
-            title: "4. ATTACHMENTS & PROOF",
+            title: "4. ATTACHMENTS & PROOF (OPTIONAL)",
             description: "Upload any receipts, screenshots, or proof related to this adjustment.",
             width: "100%",
             elements: [
@@ -195,6 +238,7 @@ const surveyJson = {
                     acceptedTypes: "image/*",
                     storeDataAsText: true,
                     allowCameraAccess: true,
+                    isRequired: false,
                     width: "25%"
                 }
             ]
@@ -209,6 +253,40 @@ const survey = new Survey.Model(surveyJson);
 let adjustmentId = null; // null = new record, integer = editing existing
 
 // ─────────────────────────────────────────────────────────
+// UI Interactions: Mode Selection & Select2 Initialization
+// ─────────────────────────────────────────────────────────
+$(function () {
+    $("#surveyElement").Survey({ model: survey });
+
+    // Handle Radio Button Toggles for New/Edit Mode
+    $('input[name="form_mode"]').on('change', function() {
+        if ($(this).val() === 'edit') {
+            $('#existingRecordSearchContainer').slideDown();
+            
+            // Fetch records from DB and populate Select2
+            fetch('/api/adjustment')
+                .then(r => r.json())
+                .then(data => {
+                    let options = '<option value="">Search by Hisaab Number or Partner...</option>';
+                    data.forEach(item => {
+                        let identifier = item.hisaab_number ? `Hisaab: ${item.hisaab_number}` : `Partner: ${item.partner_name}`;
+                        options += `<option value="${item.id}">#${item.id} - ${identifier} (${item.partner_code})</option>`;
+                    });
+                    $('#walkinIdInput').html(options).select2({
+                        placeholder: "Search by Hisaab Number or Partner...",
+                        allowClear: true
+                    });
+                })
+                .catch(err => console.error("Error loading records:", err));
+
+        } else {
+            $('#existingRecordSearchContainer').slideUp();
+            startNewAdjustment();
+        }
+    });
+});
+
+// ─────────────────────────────────────────────────────────
 // Helpers
 // ─────────────────────────────────────────────────────────
 function loadAdjustmentIntoForm(id) {
@@ -219,20 +297,31 @@ function loadAdjustmentIntoForm(id) {
         })
         .then(function (data) {
             adjustmentId = id;
+            
+            // Parse Hisaab Line Items if it was stored as JSON string
+            let parsedLineItems = [];
+            try { parsedLineItems = data.hisaab_line_items ? JSON.parse(data.hisaab_line_items) : []; } 
+            catch(e) { parsedLineItems = data.hisaab_line_items; }
+
             var d = {
+                adjustment_level:        data.adjustment_level || "",
                 partner_name:            data.partner_name,
                 partner_code:            data.partner_code,
                 driver_id:               data.driver_id || "",
-                partner_number:          data.partner_number,
-                vehicle_number:          data.vehicle_number || "",
-                city_name:               data.city_name,
-                partner_type:            data.partner_type,
+                hisaab_number:           data.hisaab_number || "",
                 adjustment_type:         data.adjustment_type,
+                hisaab_line_items:       parsedLineItems,
                 adjustment_date:         data.adjustment_date,
                 enter_amount:            data.enter_amount,
                 remittance_towards:      data.remittance_towards || "",
                 adjustment_related_to:   data.adjustment_related_to || "",
                 remarks:                 data.remarks || "",
+                severity_level:          data.severity_level || "",
+                cost_level:              data.cost_level || "",
+                sent_for_approval:       data.sent_for_approval || "No",
+                sent_to:                 data.sent_to || "",
+                escalate_to:             data.escalate_to || "No Escalation",
+                submitter_comments:      data.submitter_comments || "",
                 first_level_approval_by: data.first_level_approval_by || "",
                 finance_team_status:     data.finance_team_status,
                 finance_team_remarks:    data.finance_team_remarks || "",
@@ -255,7 +344,7 @@ function loadAdjustmentIntoForm(id) {
 function updateFormBanner(editing, id) {
     var el = document.querySelector(".lr-fch-desc");
     if (el) {
-        el.textContent = editing ? ("Editing existing adjustment record #" + id) : "Process and track partner adjustments, remittance details, and multi-level approvals.";
+        el.textContent = editing ? ("Editing existing adjustment record #" + id) : "Process and track Hisaab adjustments, multiple-choice line items, and multi-level approvals.";
     }
 }
 
@@ -281,13 +370,10 @@ survey.onComplete.add(function (sender) {
     var d = sender.data;
 
     var payload = {
+        // Preserved Backend Fields
         partner_name:            d.partner_name,
         partner_code:            d.partner_code,
         driver_id:               d.driver_id,
-        partner_number:          d.partner_number,
-        vehicle_number:          d.vehicle_number,
-        city_name:               d.city_name,
-        partner_type:            d.partner_type,
         adjustment_type:         d.adjustment_type,
         adjustment_date:         d.adjustment_date,
         enter_amount:            d.enter_amount,
@@ -299,9 +385,24 @@ survey.onComplete.add(function (sender) {
         finance_team_remarks:    d.finance_team_remarks,
         final_level_approval_by: d.final_level_approval_by,
         status:                  d.status,
-        
-        // Base64 Images
-        photo:                   extractImage(d.photo)
+        photo:                   extractImage(d.photo),
+
+        // Deprecated Fields (Set to empty to prevent DB Not Null errors)
+        partner_number:          "",
+        vehicle_number:          "",
+        city_name:               "",
+        partner_type:            "",
+
+        // NEW Fields
+        adjustment_level:        d.adjustment_level,
+        hisaab_number:           d.hisaab_number,
+        hisaab_line_items:       JSON.stringify(d.hisaab_line_items || []),
+        severity_level:          d.severity_level,
+        cost_level:              d.cost_level,
+        sent_for_approval:       d.sent_for_approval,
+        sent_to:                 d.sent_to,
+        escalate_to:             d.escalate_to,
+        submitter_comments:      d.submitter_comments
     };
 
     var url    = adjustmentId ? ("/api/adjustment/" + adjustmentId) : "/api/adjustment";
@@ -331,19 +432,13 @@ survey.onComplete.add(function (sender) {
 });
 
 // ─────────────────────────────────────────────────────────
-// Initialize SurveyJS into DOM
-// ─────────────────────────────────────────────────────────
-$(function () {
-    $("#surveyElement").Survey({ model: survey });
-});
-
-// ─────────────────────────────────────────────────────────
 // New Record (reset everything)
 // ─────────────────────────────────────────────────────────
 window.startNewAdjustment = function() {
     adjustmentId = null;
     survey.clear(true, true);
     updateFormBanner(false, null);
+    $('input[name="form_mode"][value="new"]').prop('checked', true).trigger('change');
     scrollToForm();
 };
 
@@ -371,20 +466,13 @@ setInterval(updateClock, 1000);
 updateClock();
 
 // ─────────────────────────────────────────────────────────
-// Retrieve & Bind Record via Header Search Bar
+// Retrieve & Bind Record via Select2 Dropdown
 // ─────────────────────────────────────────────────────────
 window.retrieveAdjustmentRecord = function() {
-    var idInput = document.getElementById("walkinIdInput");
-    if (!idInput || !idInput.value.trim()) {
-        alert("Please enter a valid adjustment record ID.");
+    var id = $('#walkinIdInput').val();
+    if (!id) {
+        alert("Please select an adjustment record from the dropdown.");
         return;
     }
-    
-    var recordId = parseInt(idInput.value.trim(), 10);
-    if (isNaN(recordId)) {
-        alert("Record ID must be a number.");
-        return;
-    }
-    
-    loadAdjustmentIntoForm(recordId);
+    loadAdjustmentIntoForm(parseInt(id, 10));
 };
